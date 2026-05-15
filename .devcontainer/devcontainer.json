@@ -1,0 +1,91 @@
+{
+  "name": "directory-structure-manager-dev",
+  "image": "node:20-slim",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // React開発に必須
+        "dsznajder.es7-react-js-snippets",
+        "formulahendry.auto-rename-tag",
+
+        // JavaScript支援
+        "ms-vscode.vscode-typescript-next",
+        "xabikos.javascriptsnippets",
+
+        // コード整形・品質
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-eslint",
+
+        // 便利ツール
+        "techer.open-in-browser",
+        "christian-kohler.path-intellisense",
+        "ms-vscode.vscode-json",
+
+        // 見た目・テーマ
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.hexeditor"
+      ],
+
+      "settings": {
+        // 基本設定
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.eol": "\n",
+        "files.encoding": "utf8",
+
+        // コード整形設定
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+
+        // React/JavaScript設定
+        "emmet.includeLanguages": {
+          "javascript": "javascriptreact"
+        },
+        
+        "js/ts.suggest.autoImports": true,
+
+        // ESLint自動修正
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "always",
+          "source.organizeImports": "always"
+        },
+
+        // ファイル除外設定
+        "files.exclude": {
+          "**/.git": true,
+          "**/.DS_Store": true,
+          "**/node_modules": true,
+          "**/build": true
+        },
+
+        // エクスプローラー設定
+        "explorer.compactFolders": false,
+        "explorer.fileNesting.enabled": true,
+
+        // その他便利設定
+        "workbench.editor.enablePreview": false,
+        "editor.minimap.enabled": true,
+        "editor.wordWrap": "on"
+      }
+    }
+  },
+
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite開発サーバー",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "postCreateCommand": "npx pnpm install",
+  
+  "remoteUser": "node"
+}

@@ -1,0 +1,32 @@
+# --- Node / Package Managers ---
+node_modules/
+.pnpm-store/
+# もしローカル環境だけで使う環境変数がある場合は除外
+.env
+.env*.local
+
+# --- Build Outputs ---
+dist/
+build/
+
+# --- Logs ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- IDEs and Editors ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
